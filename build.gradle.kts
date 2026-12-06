@@ -1,11 +1,19 @@
 plugins {
-    `java-library`
-    alias(libs.plugins.mavenPublication)
-    alias(libs.plugins.mavenCentralPortal)
+    alias(libs.plugins.javaLib)
 }
 
 repositories {
     mavenCentral()
+}
+
+jdk { release = 21 }
+tests { junit(libs.junit.bom) }
+
+publication {
+    description = "A library to define and load messages for Adventure's translation system."
+    github("Siroshun09/mcmsgdef")
+    apache2()
+    developer("Siroshun09")
 }
 
 dependencies {
@@ -15,26 +23,4 @@ dependencies {
 
     testImplementation(libs.adventure)
     testImplementation(libs.adventure.text.minimessage)
-    testImplementation(platform(libs.junit.bom))
-    testImplementation(libs.junit.jupiter)
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-}
-
-tasks {
-    compileJava {
-        sourceCompatibility = JavaVersion.VERSION_21.majorVersion
-        targetCompatibility = JavaVersion.VERSION_21.majorVersion
-    }
-
-    test {
-        useJUnitPlatform()
-    }
-}
-
-mavenPublication {
-    localRepository(mavenCentralPortal.stagingDirectory)
-    description("A library to define and load messages for Adventure's translation system.")
-    apacheLicense()
-    developer("Siroshun09")
-    github("Siroshun09/mcmsgdef")
 }
